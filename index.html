@@ -516,6 +516,17 @@ function shrink(file,max=640,q=.72){return new Promise(res=>{const r=new FileRea
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};img.src=r.result};r.readAsDataURL(file)})}
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.includes(k)&&k!==tab){tab=k;render()}});
 render();
+const APP_VERSION="3";
+async function checkUpdate(){
+  try{
+    const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok) return;
+    const v=(await r.text()).trim();
+    if(v && v!==APP_VERSION && !location.search.includes("v="+v)) location.replace(location.pathname+"?v="+v);
+  }catch(e){}
+}
+checkUpdate();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
 </script>
 
 </body></html>
