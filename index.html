@@ -1,0 +1,520 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Liam's Bar Mitzvah</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Liam"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#F1E6D8"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Liam&#39;s Bar Mitzvah</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A guest app for a bar mitzvah week in Israel. Guests see a countdown, the day by day schedule with maps, Shabbos times and weather, RSVP for each event, share photos, keep their own flight details and boarding passes, and read a travel guide. Brown and beige monogram styling with a bottom tab bar, like an event or wedding app.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: phone-first app shell. Tiled backdrop hero, content sheet, fixed bottom tab bar. */
+:root{
+  --paper:#F1E6D8; --sheet:#F8F0E6; --ink:#4A2C22; --muted:#8C6A55;
+  --tan:#B8916F; --cream:#D8C3AC; --oxblood:#6E4231; --rose:#E6D2BE;
+  --line:#E0CBB6; --onox:#F8F0E6; --ok:#6E4231;
+  --display:"Marcellus","Frank Ruhl Libre",Georgia,serif;
+  --body:"Assistant","Segoe UI",system-ui,sans-serif;
+  --tabh:64px; --scan:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#2B1D17; --sheet:#36251E; --ink:#EEDCC8; --muted:#C4A386;
+  --tan:#B8916F; --cream:#D8C3AC; --oxblood:#D1A47F; --rose:#45302A;
+  --line:#4A352C; --onox:#2B1D17; --ok:#D1A47F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#2B1D17; --sheet:#36251E; --ink:#EEDCC8; --muted:#C4A386;
+  --tan:#B8916F; --cream:#D8C3AC; --oxblood:#D1A47F; --rose:#45302A;
+  --line:#4A352C; --onox:#2B1D17; --ok:#D1A47F; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 16px)}
+[dir="rtl"] body,[dir="rtl"]{--display:"Frank Ruhl Libre",Georgia,serif}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+h2{font-size:1.65rem;line-height:1.15}
+h3{font-size:1.2rem}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:10px}
+.mini{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:1.05rem}
+.mini i{width:22px;height:30px;background:var(--ink);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;display:block}
+.lang{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+
+/* hero */
+.hero{position:relative;background:url(tile.jpg) center/180px repeat;padding-block:28px 32px}
+.hero.bg2{background:#FFFFFF url(tile2.jpg) center/300px auto repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--paper))}
+.crest{position:relative;z-index:1;margin:0 auto;width:min(78%,300px);background:color-mix(in srgb,var(--sheet) 72%,transparent);-webkit-backdrop-filter:blur(6px) saturate(.9);backdrop-filter:blur(6px) saturate(.9);border:1px solid color-mix(in srgb,var(--sheet) 60%,transparent);border-radius:4px;padding:26px 24px 22px;text-align:center;box-shadow:0 10px 30px rgba(74,44,34,.22)}
+.logo{width:120px;aspect-ratio:764/1053;max-width:100%;margin:0 auto 14px;background:var(--ink);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.crest .sub{font-family:var(--display);font-size:1.15rem}
+.crest .meta{color:var(--muted);font-size:.92rem;margin-top:4px}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.count div{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:10px 4px;text-align:center}
+.count b{display:block;font-family:var(--display);font-size:1.6rem;font-weight:400;font-variant-numeric:tabular-nums}
+.count span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+section.view{padding-block:20px 8px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:16px}
+.next{border-inline-start:4px solid var(--oxblood)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--oxblood);color:var(--onox)}
+.btn.sec{background:transparent;border:1px solid var(--tan);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:.88rem;color:var(--muted)}
+.demo{font-size:.8rem;background:var(--rose);border-radius:6px;padding:8px 12px;color:var(--ink)}
+
+/* schedule */
+.day{display:flex;flex-direction:column;gap:10px}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.evlist{margin:0;padding-inline-start:18px;font-size:.92rem;display:flex;flex-direction:column;gap:2px}
+.ev{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px}
+.ev time{font-family:var(--display);font-size:1.05rem;font-variant-numeric:tabular-nums;padding-top:2px}
+.ev .body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.tag.shabbat{border-color:var(--tan);color:var(--ink);background:var(--rose)}
+.links{display:flex;gap:14px;font-size:.9rem;font-weight:600}
+.links a{color:var(--oxblood)}
+
+/* forms */
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.choice:first-of-type{border-top:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;padding:7px 12px;cursor:pointer;font-size:.88rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--oxblood);color:var(--onox)}
+.ok{color:var(--ok);font-weight:700}
+
+/* photos */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;display:block;background:var(--rose)}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.empty .logo{width:54px;opacity:.35;margin-bottom:8px}
+
+/* travel */
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--muted);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p,details ul{margin-top:8px;color:var(--ink)}
+details ul{padding-inline-start:20px}
+
+/* tab bar */
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.times.three{grid-template-columns:repeat(3,1fr)}
+.times>div{background:var(--paper);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.times b{font-family:var(--display);font-weight:400;font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.suntable{overflow-x:auto;margin-top:12px}
+.suntable table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+.suntable th,.suntable td{padding:5px 4px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.suntable thead th{color:var(--muted);font-weight:600;font-size:.75rem}
+.suntable tbody th{text-align:start;color:var(--muted);font-weight:600}
+.leg{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0;min-width:0}
+.leg legend{font-family:var(--display);font-size:1.05rem;padding:0 6px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid>div{min-width:0}.fgrid .wide{grid-column:1/-1}
+input[type=date],input[type=time]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);min-height:44px}
+.passes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.pass{display:flex;flex-direction:column;gap:6px;min-width:0}
+.passimg{border:1px solid var(--line);border-radius:6px;padding:0;background:var(--scan);cursor:pointer;overflow:hidden}
+.passimg img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.passdel{border:0;background:none;color:var(--muted);font-size:.85rem;cursor:pointer;padding:2px}
+.scan{position:fixed;inset:0;z-index:50;background:var(--scan);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.scan img{max-width:100%;max-height:82vh;object-fit:contain}
+.scan .btn{color:#4A2C22;border-color:#B8916F}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tabh)}
+nav.tabs button{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.72rem;font-weight:600;color:var(--muted)}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+nav.tabs button[aria-current="page"]{color:var(--oxblood)}
+@media (prefers-reduced-motion:no-preference){section.view{animation:in .25s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+<div id="app"></div>
+
+<script>
+/* ===== EDIT THESE DETAILS ===== */
+const CONFIG = {
+  name: {en:"Liam Kurtz", he:"ליאם קורץ"},
+  start: "2027-01-21T09:00:00+02:00",   // first event (Israel time)
+  range: {en:"January 21 to 26, 2027", he:"21 עד 26 בינואר 2027"},
+  hrange: {en:"13 to 18 Shevat 5787", he:"י״ג עד י״ח בשבט תשפ״ז"},
+  city: {en:"Jerusalem, Israel", he:"ירושלים"},
+  hosts: {en:"Sarina & Itamar Kurtz", he:"שרינה ואיתמר קורץ"},
+  days: [
+    { date:{en:"Thursday, January 21", he:"יום חמישי, 21 בינואר"}, heb:{en:"13 Shevat", he:"י״ג בשבט"}, events:[
+      { id:"meet", time:"09:00", rsvp:false,
+        title:{en:"Meet at the Kotel Flag Pole"},
+        place:{en:"Western Wall Plaza, Jerusalem"},
+        q:"Western Wall Plaza Jerusalem",
+        note:{en:"Allow time for security"},
+        dress:{en:"Modest attire, warm coat"}},
+      { id:"kotel", time:"09:15",
+        title:{en:"Minyan and Torah reading at the Kotel"},
+        place:{en:"Western Wall Plaza, Jerusalem"},
+        q:"Western Wall Plaza Jerusalem"},
+      { id:"bus", time:"11:30",
+        title:{en:"Buses depart from the Kotel"},
+        place:{en:"Western Wall Plaza, Jerusalem"},
+        note:{en:"About a 30 minute ride"},
+        q:"Western Wall Plaza Jerusalem"},
+      { id:"party", time:"12:30",
+        title:{en:"Lunch Party & Desert Experience"},
+        place:{en:"Tzon Kedar, Judean Desert"},
+        q:"צאן קדר", dress:{en:"Warm coat, flat shoes"}},
+      { id:"return", time:"17:30", rsvp:false,
+        title:{en:"Buses return to Jerusalem"},
+        place:{en:""}, q:""}
+    ]},
+    { date:{en:"Friday, January 22", he:"יום שישי, 22 בינואר"}, heb:{en:"14 Shevat", he:"י״ד בשבט"}, shabbat:true, label:{en:"Shabbos · Parshas Beshalach"}, note:{en:"Candle lighting in Jerusalem is 4:23 PM\nAll meals at the J Tower, 103 Jaffa Street, Floor 23, Apartment H96"}, events:[
+      { id:"fridaydavening", time:{en:"Evening"}, rsvp:false,
+        title:{en:"Davening at the Kotel or at the KPM Shul"},
+        place:{en:"KPM Shul: 9 Nachalat Tzadok, Rechavia"}, q:""},
+      { id:"fridaynight", time:"18:30",
+        title:{en:"Shabbos dinner"},
+        place:{en:"The J Tower, 103 Jaffa Street, Floor 23, Apartment H96"}, q:"",
+        dress:{en:"Shabbos attire"}}
+    ]},
+    { date:{en:"Shabbos, January 23", he:"שבת, 23 בינואר"}, heb:{en:"15 Shevat, Tu B'Shvat", he:"ט״ו בשבט"}, shabbat:true, events:[
+      { id:"shacharit", time:{en:"Morning"}, rsvp:false,
+        title:{en:"Davening at the shul of your choice"},
+        place:{en:"Jerusalem"}, q:""},
+      { id:"shabboslunch", time:"12:00",
+        title:{en:"Shabbos lunch"},
+        place:{en:"The J Tower, 103 Jaffa Street, Floor 23, Apartment H96"}, q:"",
+        dress:{en:"Shabbos attire"}}
+    ]},
+    { date:{en:"Sunday, January 24", he:"יום ראשון, 24 בינואר"}, heb:{en:"16 Shevat", he:"ט״ז בשבט"}, id:"tour1", tour:true, label:{en:"Touring day 1 · Shiloh and the hills of the Shomron", he:"יום טיול 1 · שילה והרי השומרון"}, events:[
+      { id:"t1bus", time:"09:00",
+        title:{en:"Bus boarding", he:"עלייה לאוטובוס"},
+        place:{en:"In front of the David Citadel Hotel", he:"מול מלון דייוויד סיטדל"}, q:"David Citadel Hotel Jerusalem"},
+      { id:"t1shiloh", time:{en:"Morning", he:"בוקר"},
+        title:{en:"Ancient Shiloh", he:"שילה הקדומה"},
+        place:{en:"Tel Shiloh", he:"תל שילה"},
+        note:{en:"Visit the site where the Mishkan rested for 369 years\nHands-on mosaic workshop that brings the biblical period to life in an interactive way", he:"ביקור במקום שבו שכן המשכן 369 שנה. סדנת פסיפס מעשית מחיה את תקופת המקרא בדרך חווייתית."}, q:"Tel Shiloh"},
+      { id:"t1lunch", time:{en:"Midday", he:"צהריים"},
+        title:{en:"Lunch", he:"ארוחת צהריים ביקב הר כביר"},
+        place:{en:"Har Kabir Winery", he:"יקב הר כביר"},
+        note:{en:"Enjoy an assortment of pizzas and salads, sitting 800 meters above sea level with panoramic views.", he:"פיצה וסלטים עם נוף מדהים."}, q:"Har Kabir Winery"},
+      { id:"t1sheep", time:{en:"Afternoon", he:"אחר הצהריים"},
+        title:{en:"Sheep-herding", he:"רעיית צאן"},
+        place:{en:"HaNekuda HaKafrit", he:"הנקודה הכפרית"},
+        note:{en:"Participate in a team building experience, herding a flock of sheep across open ground.", he:"עובדים כצוות כדי להוביל עדר אמיתי בשטח פתוח. זה קשה יותר ממה שזה נשמע!"}, q:"הנקודה הכפרית"},
+      { id:"t1bbq", time:{en:"Evening", he:"ערב"},
+        title:{en:"BBQ with soldiers", he:"על האש עם חיילים"},
+        place:{en:"Army base", he:"בסיס צבאי"},
+        note:{en:"Barbecue dinner alongside about 150 of our heroes\nMusic, dancing and delicious food", he:"ארוחת על האש גדולה יחד עם כ־150 מגיבורינו."}, q:""},
+      { id:"t1home", time:"22:00", title:{en:"Return to Jerusalem"}, place:{en:""}, q:""}
+    ]},
+    { date:{en:"Monday, January 25", he:"יום שני, 25 בינואר"}, heb:{en:"17 Shevat", he:"י״ז בשבט"}, id:"tour2", tour:true, label:{en:"Touring day 2 · The Negev desert", he:"יום טיול 2 · מדבר הנגב"}, note:{en:"Be prepared for a late night in the desert. Hat and gloves are recommended.", he:"היערכו ללילה מאוחר במדבר. מומלץ כובע וכפפות."}, events:[
+      { id:"t2bus", time:"09:00",
+        title:{en:"Bus boarding", he:"עלייה לאוטובוס"},
+        place:{en:"In front of the David Citadel Hotel", he:"מול מלון דייוויד סיטדל"}, q:"David Citadel Hotel Jerusalem"},
+      { id:"t2sand", time:{en:"Morning", he:"בוקר"},
+        title:{en:"Sandboarding", he:"גלישת חול"},
+        place:{en:"Negev", he:"הנגב"},
+        note:{en:"Slide down the dunes and experience the thrill\nNo experience necessary\nBring a change of clothes and socks", he:"גולשים על קרש במורד הדיונות. לא צריך ניסיון."}, q:""},
+      { id:"t2lunch", time:{en:"Midday", he:"צהריים"},
+        title:{en:"Picnic lunch", he:"פיקניק צהריים"},
+        place:{en:"At the dunes", he:"בדיונות"},
+        note:{en:"Falafel plates\nBagels and cream cheese available for the little ones"}, q:""},
+      { id:"t2jeep", time:{en:"Afternoon", he:"אחר הצהריים"},
+        title:{en:"Jeep tour", he:"סיור ג׳יפים"},
+        place:{en:"Ramon Crater", he:"מכתש רמון"},
+        note:{en:"Two hours off-road in the Ramon Crater, surrounded by colorful rock layers and wide desert views\nOption to stay back at the visitor center, a museum sitting on the cliff edge overlooking the crater", he:"שעתיים של שטח במכתש רמון, עם שכבות סלע צבעוניות ונופי מדבר רחבים."}, q:"Mitzpe Ramon Visitor Center"},
+      { id:"t2dinner", time:{en:"Evening", he:"ערב"},
+        title:{en:"Dinner", he:"ארוחת ערב במצפה רמון"},
+        place:{en:"Mitzpe Ramon", he:"מצפה רמון"},
+        note:{en:"Ramona meat restaurant (Rabbanut with Chalak meat)", he:"מסעדת רמונה בשרית (רבנות, בשר חלק)"}, q:"Ramona Mitzpe Ramon"},
+      { id:"t2stars", time:{en:"Night", he:"לילה"},
+        title:{en:"Stargazing", he:"תצפית כוכבים"},
+        place:{en:"Mitzpe Ramon", he:"מצפה רמון"},
+        note:{en:"See the stars and sky from a whole new perspective\nEnjoy a bonfire, hot drinks and roasted marshmallows\nBe prepared to bundle up!", he:"מדורה, שתייה חמה ומרשמלו קלוי. רואים את הכוכבים והשמיים מזווית חדשה לגמרי."}, q:""},
+      { id:"t2home", time:"22:45", title:{en:"Return to Jerusalem"}, place:{en:""}, q:""}
+    ]},
+    { date:{en:"Tuesday, January 26", he:"יום שלישי, 26 בינואר"}, heb:{en:"18 Shevat", he:"י״ח בשבט"}, id:"tour3", tour:true, label:{en:"Touring day 3 · Masada and the date farm", he:"יום טיול 3 · מצדה וחוות התמרים"}, events:[
+      { id:"t3bus", time:"09:00",
+        title:{en:"Bus boarding", he:"עלייה לאוטובוס"},
+        place:{en:"In front of the David Citadel Hotel", he:"מול מלון דייוויד סיטדל"}, q:"David Citadel Hotel Jerusalem"},
+      { id:"t3masada", time:{en:"Morning", he:"בוקר"},
+        title:{en:"Masada", he:"מצדה"},
+        place:{en:"Masada National Park", he:"גן לאומי מצדה"},
+        note:{en:"Explore Herod's mountaintop fortress and hear the story of the Great Revolt\nOption to hike or take the cable car down\nWear appropriate footwear", he:"מסיירים במבצר של הורדוס על ראש ההר ושומעים את סיפור המרד הגדול."}, q:"Masada National Park"},
+      { id:"t3lunch", time:{en:"Midday", he:"צהריים"},
+        title:{en:"Lunch", he:"ארוחת צהריים"},
+        place:{en:"Packaged lunch on-the-go", he:"ארוחה ארוזה לדרך"}, q:""},
+      { id:"t3dates", time:{en:"Afternoon", he:"אחר הצהריים"},
+        title:{en:"Date farm", he:"חוות תמרים"},
+        place:{en:"Mevo'ot Yericho", he:"מבואות יריחו"},
+        note:{en:"Learn how dates are grown, harvested, and transformed into sweet golden date syrup (silan)\nEveryone takes home a jar!", he:"סיור במטע ולומדים להכין סילאן. כל אחד לוקח הביתה צנצנת!"}, q:"מבואות יריחו"},
+      { id:"t3home", time:"19:00", title:{en:"Return to Jerusalem"}, place:{en:""}, note:{en:"Enjoy a night out on the town!"}, q:""}
+    ]},
+  ],
+  hotels:[{en:"Hotel name TBD, room block code TBD", he:"שם המלון וקוד הזמנה יפורסמו"}],
+  shabbat:{ candles:"16:23", havdalah:"17:43", rt:"18:16",
+    parsha:{en:"Beshalach, Shabbos Shira", he:"בשלח, שבת שירה"},
+    extra:{en:"Also Tu B'Shvat, 15 Shevat", he:"וגם ט״ו בשבט"} },
+  // Typical late-January climate in Jerusalem (averages, not a forecast)
+  weather:{ hiC:12, loC:6, rainDays:{en:"About 1 day in 3", he:"בערך יום אחד מכל שלושה"},
+    sun:[["Thu 21","ה׳ 21","06:38","17:02"],["Fri 22","ו׳ 22","06:37","17:03"],["Sat 23","ש׳ 23","06:37","17:04"],["Sun 24","א׳ 24","06:37","17:05"],["Mon 25","ב׳ 25","06:36","17:06"],["Tue 26","ג׳ 26","06:36","17:07"]] }
+};
+/* ============================== */
+
+const T = {
+  en:{home:"Home",schedule:"Schedule",rsvp:"RSVP",photos:"Photos",travel:"Travel",lang:"עברית",
+    barm:"Bar Mitzvah",days:"Days",hrs:"Hours",min:"Min",sec:"Sec",next:"Next up",
+    viewSched:"Full schedule",doRsvp:"RSVP",map:"Google Maps",waze:"Waze",shabbat:"Shabbos",
+    shabbatNote:"Many guests keep Shabbos. Screenshot the Shabbos schedule before candle lighting on Friday.",
+    yourName:"Your name (or family name)",guests:"Number of guests",attending:"Will you attend?",
+    yes:"Yes",no:"No",maybe:"Maybe",notes:"Food allergies or dietary needs, and anything that affects sandboarding, jeeps or Masada (pregnancy, back or neck problems, difficulty walking)",save:"Send RSVP",
+    saved:"Thank you. Your RSVP is saved.",update:"Update RSVP",
+    addPhotos:"Add photos",photoHelp:"Share your photos from the week. Everyone at the bar mitzvah can see them.",
+    noPhotos:"No photos yet. Be the first to add one.",
+    demo:"Preview version: RSVPs and photos are saved on this phone only until the app goes live.",
+    myTrip:"My flights",myTripSub:"Keep your flights and boarding passes in one place. Saved only on this phone.",
+    arrival:"Arriving in Israel",departure:"Flying home",airline:"Airline",flight:"Flight number",fdate:"Date",ftime:"Time",conf:"Confirmation code",
+    saveFlights:"Save flights",flightsSaved:"Saved on this phone.",passes:"Boarding passes and tickets",addPass:"Add a screenshot",
+    passHelp:"Add a screenshot of each boarding pass. Tap one to show it full screen at the gate.",noPasses:"No boarding passes yet.",
+    remove:"Remove",close:"Close",confirmRemove:"Tap again to remove",
+    tPack:"What to pack",tGet:"Getting there",tStay:"Where to stay",tMove:"Getting around",tPhone:"Phone and money",tKotel:"Visiting the Kotel",tWeather:"Weather",
+    happened:"Mazal tov! The celebration has begun.",
+    shTitle:"Shabbos times",shSub:"Jerusalem · January 22 and 23",candles:"Candle lighting",havdalah:"Shabbos ends",rt:"Rabbeinu Tam",parsha:"Torah portion",
+    wTitle:"Weather",wSub:"Typical for late January in Jerusalem",high:"High",low:"Low",rain:"Rain",sunrise:"Sunrise",sunset:"Sunset",
+    live:"Live forecast",liveNote:"A day by day forecast opens up about 10 days before the trip."},
+  he:{home:"בית",schedule:"לוח זמנים",rsvp:"אישור הגעה",photos:"תמונות",travel:"מידע לאורחים",lang:"English",
+    barm:"בר מצווה",days:"ימים",hrs:"שעות",min:"דקות",sec:"שניות",next:"האירוע הבא",
+    viewSched:"לכל הלו״ז",doRsvp:"אישור הגעה",map:"Google Maps",waze:"Waze",shabbat:"שבת",
+    shabbatNote:"רבים מהאורחים שומרי שבת. מומלץ לצלם את לו״ז השבת לפני כניסת השבת.",
+    yourName:"שם (או שם משפחה)",guests:"מספר אורחים",attending:"האם תגיעו?",
+    yes:"כן",no:"לא",maybe:"אולי",notes:"אלרגיות או צרכים תזונתיים, וכל דבר שמשפיע על גלישת חול, ג׳יפים או מצדה (הריון, בעיות גב או צוואר, קושי בהליכה)",save:"שליחת אישור",
+    saved:"תודה! האישור נשמר.",update:"עדכון אישור",
+    addPhotos:"הוספת תמונות",photoHelp:"שתפו את התמונות שלכם מהשבוע. כל האורחים יכולים לראות אותן.",
+    noPhotos:"עדיין אין תמונות. היו הראשונים להעלות.",
+    demo:"גרסת תצוגה: אישורי הגעה ותמונות נשמרים בטלפון הזה בלבד עד שהאפליקציה תעלה לאוויר.",
+    myTrip:"הטיסות שלי",myTripSub:"כל הטיסות וכרטיסי העלייה למטוס במקום אחד. נשמר בטלפון הזה בלבד.",
+    arrival:"טיסה לישראל",departure:"טיסה הביתה",airline:"חברת תעופה",flight:"מספר טיסה",fdate:"תאריך",ftime:"שעה",conf:"קוד הזמנה",
+    saveFlights:"שמירת טיסות",flightsSaved:"נשמר בטלפון הזה.",passes:"כרטיסי עלייה למטוס",addPass:"הוספת צילום מסך",
+    passHelp:"הוסיפו צילום מסך של כל כרטיס עלייה למטוס. הקישו עליו כדי להציג במסך מלא בשער.",noPasses:"עדיין אין כרטיסים.",
+    remove:"הסרה",close:"סגירה",confirmRemove:"הקישו שוב להסרה",
+    tPack:"מה לארוז",tGet:"איך מגיעים",tStay:"איפה לישון",tMove:"התניידות",tPhone:"טלפון וכסף",tKotel:"ביקור בכותל",tWeather:"מזג אוויר",
+    happened:"מזל טוב! החגיגה התחילה.",
+    shTitle:"זמני שבת",shSub:"ירושלים · 22 ו־23 בינואר",candles:"הדלקת נרות",havdalah:"צאת השבת",rt:"רבנו תם",parsha:"פרשת השבוע",
+    wTitle:"מזג אוויר",wSub:"ממוצע לסוף ינואר בירושלים",high:"מקסימום",low:"מינימום",rain:"גשם",sunrise:"זריחה",sunset:"שקיעה",
+    live:"תחזית עדכנית",liveNote:"תחזית יומית תהיה זמינה כעשרה ימים לפני הנסיעה."}
+};
+const TRAVEL = {
+  en:[["tPack","<p>January is winter in Israel. Days can be mild or rainy, and desert nights are cold. Layers are your best friend.</p><p><strong>To wear</strong></p><ul><li>Closed, comfortable walking shoes or sneakers that can get dusty and sandy</li><li>Clothes you do not mind getting dirty, for the sheep and the sand</li><li>A warm coat, hat and gloves for Monday night</li><li>Layers and a light rain jacket</li></ul><p><strong>To bring along</strong></p><ul><li>An extra layer and a coat, every day</li><li>A full change of clothes to keep on the bus on Monday</li><li>A small day bag</li><li>A refillable water bottle</li><li>Sun hat, sunglasses and sunscreen</li></ul><p><strong>Please tell us before you travel</strong> about food allergies or dietary needs, and if you are pregnant, have back or neck problems, or find walking difficult, so we can plan around the sandboarding, jeeps and Masada. You can add this in your RSVP.</p>"],
+      ["tGet","<p>Fly into Ben Gurion Airport (TLV). Jerusalem is about 50 minutes by car or taxi, or take the fast train to Jerusalem Yitzhak Navon station in about 25 minutes.</p>"],
+      ["tMove","<ul><li>Gett and Yango are the main taxi apps.</li><li>The light rail runs through central Jerusalem.</li></ul>"],
+      ["tPhone","<ul><li>Get an Israeli eSIM before you land so maps and WhatsApp work right away.</li><li>Currency is the shekel (ILS). Cards work almost everywhere; tap to pay is common.</li><li>The family will post updates in a WhatsApp group.</li></ul>"]],
+  he:[["tPack","<p>ינואר הוא חורף בישראל. הימים יכולים להיות נעימים או גשומים, והלילות במדבר קרים. שכבות הן החבר הכי טוב שלכם.</p><p><strong>מה ללבוש</strong></p><ul><li>נעליים סגורות ונוחות להליכה או סניקרס שיכולים להתאבק ולהתמלא בחול</li><li>בגדים שלא אכפת שיתלכלכו, בשביל הכבשים והחול</li><li>מעיל חם, כובע וכפפות ליום שני בלילה</li><li>שכבות ומעיל גשם קל</li></ul><p><strong>מה להביא</strong></p><ul><li>סט בגדים מלא להחלפה שנשאר באוטובוס בימים ראשון ושני</li><li>תיק יום קטן</li><li>בקבוק מים רב פעמי</li><li>כובע שמש, משקפי שמש וקרם הגנה</li></ul><p><strong>נא לעדכן אותנו לפני הנסיעה</strong> על אלרגיות או צרכים תזונתיים, ואם יש הריון, בעיות גב או צוואר, או קושי בהליכה, כדי שנתכנן סביב גלישת החול, הג׳יפים ומצדה. אפשר לכתוב זאת באישור ההגעה.</p>"],
+      ["tGet","<p>הטיסה לנתב״ג. ירושלים במרחק כ־50 דקות נסיעה, או כ־25 דקות ברכבת המהירה לתחנת יצחק נבון.</p>"],
+      ["tMove","<ul><li>אפליקציות מוניות: Gett ו־Yango.</li><li>הרכבת הקלה עוברת במרכז העיר.</li><li>התחבורה הציבורית אינה פועלת בשבת.</li></ul>"],
+      ["tPhone","<ul><li>מומלץ eSIM ישראלי לפני הנחיתה.</li><li>המטבע הוא שקל. כרטיסי אשראי מתקבלים כמעט בכל מקום.</li><li>עדכונים יישלחו בקבוצת וואטסאפ.</li></ul>"]]
+};
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem("lbm_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("lbm_"+k,JSON.stringify(v));return true}catch(e){return false}}
+};
+let lang = "en", tab = "home";
+try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+const TABS=["home","schedule","rsvp","photos","travel"];
+if(!TABS.includes(tab)) tab="home";
+const t=k=>T[lang][k], L=o=>o?(o[lang]||o.en):"";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON={
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  rsvp:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',
+  photos:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>',
+  travel:'<path d="M10.5 13.5L3 11l1-2 8 1 4-5a1.5 1.5 0 0 1 2 2l-5 4 1 8-2 1z"/>'
+};
+const allEvents=()=>CONFIG.days.flatMap(d=>d.events.map(e=>({...e,day:d})));
+const tm=e=>typeof e.time==="object"?L(e.time):clock(e.time);
+const bul=s=>`<ul class="evlist">${s.replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split("\n").map(x=>`<li>${esc(x.trim().replace(/\.$/,""))}</li>`).join("")}</ul>`;
+const rsvpItems=()=>CONFIG.days.flatMap(d=>d.tour?[{id:d.id,title:d.label,d},...(d.choice?[{...d.choice,d}]:[])]:d.events.filter(e=>e.rsvp!==false).map(e=>({id:e.id,title:e.title,d})));
+const mapLinks=q=>`<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${t("map")}</a><a href="https://waze.com/ul?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">${t("waze")}</a></div>`;
+
+let unit = store.get("unit", "F");
+const clock=hm=>{if(!/^\d{1,2}:\d{2}$/.test(hm))return hm==='TBD'&&lang==='he'?'יפורסם':hm;let [h,m]=hm.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap};
+const deg=c=>unit==="F"?Math.round(c*9/5+32)+"°F":c+"°C";
+function shabbatCard(){const sh=CONFIG.shabbat;
+  return `<div class="card"><div class="dayhead"><div><h3>${t("shTitle")}</h3><span class="note">${t("shSub")}</span></div><span class="tag shabbat">${t("shabbat")}</span></div>
+  <div class="times">
+    <div><span class="eyebrow">${t("candles")}</span><b>${clock(sh.candles)}</b><span class="note">${esc(L(CONFIG.days[1].date))}</span></div>
+    <div><span class="eyebrow">${t("havdalah")}</span><b>${clock(sh.havdalah)}</b><span class="note">${t("rt")} ${clock(sh.rt)}</span></div>
+  </div>
+  <p style="margin-top:12px"><span class="eyebrow">${t("parsha")}</span><br><strong>${esc(L(sh.parsha))}</strong> <span class="note">· ${esc(L(sh.extra))}</span></p></div>`}
+function weatherCard(){const w=CONFIG.weather;
+  return `<div class="card"><div class="dayhead"><div><h3>${t("wTitle")}</h3><span class="note">${t("wSub")}</span></div>
+    <div class="seg" role="group" aria-label="Units">${["F","C"].map(u=>`<button type="button" data-unit="${u}" aria-pressed="${unit===u}">°${u}</button>`).join("")}</div></div>
+  <div class="times three">
+    <div><span class="eyebrow">${t("high")}</span><b>${deg(w.hiC)}</b></div>
+    <div><span class="eyebrow">${t("low")}</span><b>${deg(w.loC)}</b></div>
+    <div><span class="eyebrow">${t("rain")}</span><span class="note" style="color:var(--ink)">${esc(L(w.rainDays))}</span></div>
+  </div>
+  <div class="suntable"><table><thead><tr><th></th>${w.sun.map(d=>`<th>${lang==="he"?d[1]:d[0]}</th>`).join("")}</tr></thead>
+  <tbody><tr><th>${t("sunrise")}</th>${w.sun.map(d=>`<td>${clock(d[2]).replace(" AM","")}</td>`).join("")}</tr>
+  <tr><th>${t("sunset")}</th>${w.sun.map(d=>`<td>${clock(d[3]).replace(" PM","")}</td>`).join("")}</tr></tbody></table></div>
+  <div class="row" style="margin-top:12px;align-items:center"><a class="btn sec" href="https://ims.gov.il/en" target="_blank" rel="noopener">${t("live")}</a><span class="note" style="flex:1;min-width:160px">${t("liveNote")}</span></div></div>`}
+function viewHome(){
+  const e=allEvents()[0];
+  return `<div class="hero bg2"><div class="crest">
+      <div class="logo" role="img" aria-label="Liam"></div>
+      <p class="sub">${t("barm")}</p>
+      <p class="meta">${esc(L(CONFIG.range))}<br>${esc(L(CONFIG.hrange))}<br>${esc(L(CONFIG.city))}</p>
+    </div>
+  </div>
+  <div class="wrap"><section class="view">
+    <div class="count" id="count" aria-live="off"></div>
+    <div class="card next"><p class="eyebrow">${t("next")}</p>
+      <h3 style="margin-top:4px">${esc(L(e.title))}</h3>
+      <p class="note">${esc(L(e.day.date))} · ${esc(L(e.day.heb))} · ${clock(e.time)} · ${esc(L(e.place))}</p>
+      <div class="row" style="margin-top:12px"><button class="btn pri" data-go="rsvp">${t("doRsvp")}</button><button class="btn sec" data-go="schedule">${t("viewSched")}</button></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>Family WhatsApp group</h3><p class="note">Updates, photos and last-minute changes during the trip.</p><a class="btn pri" href="https://chat.whatsapp.com/IAVmFbvIbQs2hc4i1jUnjl" target="_blank" rel="noopener">Join the family WhatsApp group</a></div>
+    ${shabbatCard()}
+    ${weatherCard()}
+    <p class="note" style="text-align:center">${esc(L(CONFIG.hosts))}</p>
+  </section></div>`;
+}
+function viewSchedule(){
+  return `<div class="wrap"><section class="view"><h2>${t("schedule")}</h2>
+  ${CONFIG.days.map(d=>`<div class="card day">${d.label?`<p class="eyebrow">${esc(L(d.label))}</p>`:""}<div class="dayhead"><div><h3>${esc(L(d.date))}</h3><span class="note">${esc(L(d.heb))}</span></div>${d.shabbat?`<span class="tag shabbat">${t("shabbat")}</span>`:""}</div>
+    ${d.note?`<div class="note">${bul(L(d.note))}</div>`:""}
+    ${d.events.map(e=>`<div class="ev"><time>${tm(e)}</time><div class="body">
+      <strong>${esc(L(e.title))}</strong><span class="note">${esc(L(e.place))}</span>
+      ${e.note?bul(L(e.note)):""}
+      <div class="tags">${e.dress?`<span class="tag">${esc(L(e.dress))}</span>`:""}</div>
+      ${(d.shabbat&&e.id!=="party")||!e.q?"":mapLinks(e.q)}
+    </div></div>`).join("")}</div>`).join("")}
+  </section></div>`;
+}
+function viewRsvp(){
+  const r=store.get("rsvp",null)||{name:"",count:2,notes:"",ans:{}};
+  return `<div class="wrap"><section class="view"><h2>${t("rsvp")}</h2>
+  <form class="card" id="rsvpForm" style="display:flex;flex-direction:column;gap:14px">
+    <div><label for="rName">${t("yourName")}</label><input type="text" id="rName" required value="${esc(r.name)}" autocomplete="name"></div>
+    <div><label for="rCount">${t("guests")}</label><input type="number" id="rCount" min="1" max="20" value="${r.count}" inputmode="numeric"></div>
+    <div><p class="eyebrow" style="margin-bottom:4px">${t("attending")}</p>
+    ${rsvpItems().map(it=>`<div class="choice"><div style="min-width:0"><strong style="font-size:.95rem">${esc(L(it.title))}</strong><div class="note">${esc(L(it.d.date))} · ${esc(L(it.d.heb))}</div></div>
+      <div class="seg" role="group" data-ev="${it.id}">${(it.opts||[["yes"],["maybe"],["no"]]).map(([a,lab])=>`<button type="button" data-a="${a}" aria-pressed="${r.ans[it.id]===a}">${lab?esc(L(lab)):t(a)}</button>`).join("")}</div></div>`).join("")}
+    </div>
+    <div><label for="rNotes">${t("notes")}</label><textarea id="rNotes" rows="3">${esc(r.notes)}</textarea></div>
+    <a class="btn pri" id="waBtn" href="https://wa.me/17322338057" target="_blank" rel="noopener">Send RSVP on WhatsApp</a>
+    <p id="rMsg" class="note" hidden>Please add your name first.</p>
+    <p class="note">WhatsApp opens with your RSVP filled in. Tap send to finish. You can also message +1 (732) 233-8057 directly.</p>
+  </form></section></div>`;
+}
+function viewPhotos(){
+  const ph=store.get("photos",[]);
+  return `<div class="wrap"><section class="view"><h2>${t("photos")}</h2>
+  <p class="note">${t("photoHelp")}</p>
+  <div><label class="btn pri" for="pIn" style="margin:0">${t("addPhotos")}</label><input id="pIn" type="file" accept="image/*" multiple hidden></div>
+  ${ph.length?`<div class="grid">${ph.map(s=>`<img src="${s}" alt="">`).join("")}</div>`:`<div class="card empty"><div class="logo"></div><p>${t("noPhotos")}</p></div>`}
+  <p class="demo">${t("demo")}</p></section></div>`;
+}
+function myTripCard(){
+  const f=store.get("flights",{arr:{},dep:{}}), ps=store.get("passes",[]);
+  const leg=(k,label)=>`<fieldset class="leg"><legend>${t(label)}</legend>
+    <div class="fgrid">
+      ${[["airline","text","organization"],["flight","text",""],["fdate","date",""],["ftime","time",""],["conf","text",""]].map(([n,ty])=>`<div class="${n==="conf"?"wide":""}"><label for="f_${k}_${n}">${t(n)}</label><input type="${ty}" id="f_${k}_${n}" value="${esc((f[k]||{})[n]||"")}" ${n==="flight"||n==="conf"?'autocapitalize="characters"':""}></div>`).join("")}
+    </div></fieldset>`;
+  return `<div class="card" id="myTrip"><h3>${t("myTrip")}</h3><p class="note" style="margin-top:2px">${t("myTripSub")}</p>
+  <form id="flightForm" style="display:flex;flex-direction:column;gap:14px;margin-top:12px">
+    ${leg("arr","arrival")}${leg("dep","departure")}
+    <div class="row" style="align-items:center"><button class="btn pri" type="submit">${t("saveFlights")}</button><span id="fMsg" class="ok" hidden>${t("flightsSaved")}</span></div>
+  </form>
+  <div style="margin-top:18px"><p class="eyebrow">${t("passes")}</p><p class="note" style="margin-top:4px">${t("passHelp")}</p>
+    ${ps.length?`<div class="passes">${ps.map((src,i)=>`<div class="pass"><button type="button" class="passimg" data-pass="${i}" aria-label="${t("passes")} ${i+1}"><img src="${src}" alt=""></button><button type="button" class="passdel" data-del="${i}">${t("remove")}</button></div>`).join("")}</div>`:`<p class="note" style="margin-top:8px;font-style:italic">${t("noPasses")}</p>`}
+    <label class="btn sec" for="passIn" style="margin-top:10px">${t("addPass")}</label><input id="passIn" type="file" accept="image/*" multiple hidden>
+  </div></div>`;
+}
+function showPass(src){
+  const o=document.createElement("div");o.className="scan";o.innerHTML=`<img src="${src}" alt=""><button type="button" class="btn sec">${t("close")}</button>`;
+  o.onclick=()=>o.remove();document.body.appendChild(o);
+}
+function viewTravel(){
+  const hotels=`<ul>${CONFIG.hotels.map(h=>`<li>${esc(L(h))}</li>`).join("")}</ul>`;
+  return `<div class="wrap"><section class="view"><h2>${t("travel")}</h2>${myTripCard()}<div class="card">
+  ${TRAVEL[lang].map(([k,h],i)=>`<details ${i===0?"open":""}><summary>${t(k)}</summary>${h.replace("__HOTELS__",hotels)}</details>`).join("")}
+  </div></section></div>`;
+}
+
+let timer;
+function render(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="he"?"rtl":"ltr";
+  const views={home:viewHome,schedule:viewSchedule,rsvp:viewRsvp,photos:viewPhotos,travel:viewTravel};
+  document.getElementById("app").innerHTML=`
+  <div class="wrap top"><div class="mini"><i aria-hidden="true"></i>${esc(L(CONFIG.name))}</div></div>
+  ${views[tab]()}
+  <nav class="tabs" aria-label="Sections"><div class="in">${TABS.filter(k=>k!=="rsvp").map(k=>`<button data-go="${k}" ${k===tab?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t(k)}</button>`).join("")}</div></nav>`;
+  bind(); tick(); clearInterval(timer); if(tab==="home") timer=setInterval(tick,1000);
+}
+function tick(){
+  const el=document.getElementById("count"); if(!el) return;
+  let ms=new Date(CONFIG.start)-Date.now();
+  if(ms<=0){el.style.display="block";el.innerHTML=`<div class="card" style="text-align:center"><h3>${t("happened")}</h3></div>`;return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  el.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,k])=>`<div><b>${v}</b><span>${t(k)}</span></div>`).join("");
+}
+function go(k){tab=k;render();window.scrollTo(0,0)}
+function bind(){
+  document.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>{unit=b.dataset.unit;store.set("unit",unit);render()});
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  const f=document.getElementById("rsvpForm");
+  if(f){
+    f.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
+    f.onsubmit=ev=>ev.preventDefault();
+    const wa=document.getElementById("waBtn");
+    wa.onclick=ev=>{
+      const name=document.getElementById("rName").value.trim();
+      if(!name){ev.preventDefault();document.getElementById("rMsg").hidden=false;document.getElementById("rName").focus();return}
+      const ans={};f.querySelectorAll(".seg").forEach(g=>{const p=g.querySelector('[aria-pressed="true"]');if(p)ans[g.dataset.ev]=p.dataset.a});
+      const count=+document.getElementById("rCount").value||1, notes=document.getElementById("rNotes").value.trim();
+      store.set("rsvp",{name,count,notes,ans});
+      const lines=["RSVP for Liam's Bar Mitzvah","Name: "+name,"Guests: "+count,""].concat(rsvpItems().map(it=>L(it.title)+": "+(ans[it.id]?t(ans[it.id]):"No answer")));
+      if(notes) lines.push("","Notes: "+notes);
+      wa.href="https://wa.me/17322338057?text="+encodeURIComponent(lines.join("\n"));
+      document.getElementById("rMsg").hidden=true;
+    };
+  }
+  const ff=document.getElementById("flightForm");
+  if(ff){
+    ff.onsubmit=ev=>{ev.preventDefault();const out={arr:{},dep:{}};
+      ["arr","dep"].forEach(k=>["airline","flight","fdate","ftime","conf"].forEach(n=>{out[k][n]=document.getElementById(`f_${k}_${n}`).value.trim()}));
+      store.set("flights",out);document.getElementById("fMsg").hidden=false};
+    document.querySelectorAll("[data-pass]").forEach(b=>b.onclick=()=>showPass(store.get("passes",[])[+b.dataset.pass]));
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+      if(b.dataset.armed){const ps=store.get("passes",[]);ps.splice(+b.dataset.del,1);store.set("passes",ps);render();return}
+      b.dataset.armed="1";b.textContent=t("confirmRemove")});
+    document.getElementById("passIn").onchange=async e=>{
+      const ps=store.get("passes",[]);
+      for(const file of e.target.files) ps.push(await shrink(file,1400,.85));
+      if(!store.set("passes",ps)){ps.pop();store.set("passes",ps)}
+      render();document.getElementById("myTrip")?.scrollIntoView()};
+  }
+  const pin=document.getElementById("pIn");
+  if(pin) pin.onchange=async()=>{
+    const ph=store.get("photos",[]);
+    for(const file of pin.files){ph.unshift(await shrink(file));}
+    while(ph.length && !store.set("photos",ph)) ph.pop();
+    render();
+  };
+}
+function shrink(file,max=640,q=.72){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{
+  const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};img.src=r.result};r.readAsDataURL(file)})}
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.includes(k)&&k!==tab){tab=k;render()}});
+render();
+</script>
+
+</body></html>
