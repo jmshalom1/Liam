@@ -352,7 +352,7 @@ function shabbatCard(){const sh=CONFIG.shabbat;
     <div><span class="eyebrow">${t("candles")}</span><b>${clock(sh.candles)}</b><span class="note">${esc(L(CONFIG.days[1].date))}</span></div>
     <div><span class="eyebrow">${t("havdalah")}</span><b>${clock(sh.havdalah)}</b><span class="note">${t("rt")} ${clock(sh.rt)}</span></div>
   </div>
-  <p style="margin-top:12px"><span class="eyebrow">${t("parsha")}</span><br><strong>${esc(L(sh.parsha))}</strong> <span class="note">· ${esc(L(sh.extra))}</span></p></div>`}
+  <p style="margin-top:12px"><span class="eyebrow">${t("parsha")}</span><br><strong>${esc(L(sh.parsha))}</strong><br><span class="note">${esc(L(sh.extra))}</span></p></div>`}
 function weatherCard(){const w=CONFIG.weather;
   return `<div class="card"><div class="dayhead"><div><h3>${t("wTitle")}</h3><span class="note">${t("wSub")}</span></div>
     <div class="seg" role="group" aria-label="Units">${["F","C"].map(u=>`<button type="button" data-unit="${u}" aria-pressed="${unit===u}">°${u}</button>`).join("")}</div></div>
@@ -516,7 +516,7 @@ function shrink(file,max=640,q=.72){return new Promise(res=>{const r=new FileRea
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};img.src=r.result};r.readAsDataURL(file)})}
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.includes(k)&&k!==tab){tab=k;render()}});
 render();
-const APP_VERSION="3";
+const APP_VERSION="4";
 async function checkUpdate(){
   try{
     const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});
